@@ -2,9 +2,13 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+@AGENTS.md
+
+위 `AGENTS.md`는 NF의 소스 코드를 고칠 때의 지침이다. 아래는 NF로 소설을 기획·집필할 때의 행동 매뉴얼이다.
+
 ## Project Overview
 
-**Novel Factory (NF) v2.0** — PD(기획자)와 AI가 협업하여 웹소설을 기획하고 집필하는 인터랙티브 작성 도구. 전체 스펙은 `NF_v2.0_plan.md`에 정의되어 있다. 범용 AI 가이드는 `AI_GUIDE.md` 참조.
+**Novel Factory (NF)** — PD(기획자)와 AI가 협업하여 웹소설을 기획하고 집필하는 인터랙티브 작성 도구. v2.0 기준 스펙은 `NF_v2.0_plan.md`에 있고, 이후 추가 기능은 아래 각 절에 버전(v2.1~v2.9)과 함께 적혀 있다. 범용 AI 가이드는 `AI_GUIDE.md` 참조.
 
 **핵심 원칙**: CLI(`python nf.py <cmd>`)는 상태 관리 도구이고, 콘텐츠 생성은 standalone 모드에서 NF가 직접 AI API를 호출하거나, passthrough 모드에서 Claude Code가 수행한다.
 
@@ -369,7 +373,7 @@ LLM 라이터는 "재미"를 모른다 — 뻔한 전개를 고르거나 퇴고�
 - **auto 전환**: 집필 중 언제든 switch-auto 가능
 - **shelve**: hold 항목은 shelve/ 자동 저장
 - **언제든 퇴고**: revise-episode로 언제든 퇴고 모드 진입 가능 (episode_count 불변)
-- **git: 전역 기본값 따름 (엄격 모드 아님)**: 작업 브랜치/PR 없이 main에 바로 커밋한다. (과거 다중 노트북 이력이 있으나 현재는 전역 기본 흐름 사용)
+- **git: 커밋·푸시는 요청받았을 때만** (2026-12-08 사용자 결정): 전역 지침의 자동 커밋·PR 흐름은 이 저장소에 적용하지 않는다. 요청받으면 작업 브랜치/PR 없이 main에 바로 커밋한다.
 
 ## 프로젝트 디렉토리 구조
 

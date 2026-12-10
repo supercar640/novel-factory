@@ -12,7 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **핵심 원칙**: CLI(`python nf.py <cmd>`)는 상태 관리 도구이고, 콘텐츠 생성은 standalone 모드에서 NF가 직접 AI API를 호출하거나, passthrough 모드에서 Claude Code가 수행한다.
 
-> **v2.0 변경사항**: nfc→nf 리네임, Phase별 AI 프로바이더 지정 가능, `python nf.py`도 하위 호환으로 동작.
+> **v2.0 변경사항**: nfc→nf 리네임, Phase별 AI 프로바이더 지정 가능. 하위 호환 래퍼 `nfc.py`는 제거됐으므로 `python nf.py`만 쓴다.
 
 ---
 

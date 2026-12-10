@@ -8,7 +8,7 @@
 
 ## 프로젝트 한눈에
 
-- **무엇**: PD와 AI가 협업해 웹소설을 기획·집필하는 인터랙티브 CLI 도구 (Novel Factory, NF v2.7)
+- **무엇**: PD와 AI가 협업해 웹소설을 기획·집필하는 인터랙티브 CLI 도구 (Novel Factory, NF v2.9)
 - **핵심 원칙**: CLI(`python nf.py <cmd>`)는 **상태 관리 도구**다. 콘텐츠 생성은 standalone 모드(NF가 직접 AI API 호출) 또는 passthrough 모드(외부 AI가 생성)에서 이뤄진다.
 - **언어/런타임**: Python 3.10+, 표준 라이브러리 중심. AI 프로바이더 SDK(`anthropic`/`openai`/`google-generativeai`)는 **선택적**으로만 import한다.
 - **상태**: 모든 작업 상태는 `projects/{제목}/state.json`에 직렬화된다. 상태 머신은 `nf/state.py`, 데이터 모델은 `nf/models.py`.
@@ -28,7 +28,6 @@ pip install anthropic            # 또는 openai / google-generativeai
 ```bash
 python nf.py                # 인자 없음 → 대화형 REPL (nf/interactive.py)
 python nf.py <command> ...  # 단발 명령 (nf/cli.py)
-python nfc.py <command>     # 하위 호환 래퍼 — 동일하게 동작해야 함
 ```
 
 ### 검증 (자동 테스트 없음)
@@ -50,7 +49,7 @@ python nf.py status --project <임시-테스트-프로젝트>
 ## 코드 구조
 
 ```
-nf.py / nfc.py          엔트리포인트 (UTF-8 stdout 래핑 + REPL/CLI 분기)
+nf.py                   엔트리포인트 (UTF-8 stdout 래핑 + REPL/CLI 분기)
 nf/
 ├── models.py           데이터 모델 (Phase, Step, Item, ProjectState)
 ├── state.py            상태 머신 — 전이/검증/실행의 핵심
@@ -63,6 +62,8 @@ nf/
 ├── cost_tracker.py     토큰/비용 추적
 ├── ensemble.py         v2.2 앙상블 전개안 fan-out
 ├── pipeline.py         v2.3 릴레이 집필 + v2.8 작가실 릴레이(draft-room)
+├── draft_room_presets.py  v2.9 작가실 프리셋 해석 (토폴로지×크루×역할, 프로젝트 > 빌트인)
+├── presets/draft_room/ v2.9 빌트인 프리셋 (topologies/·crews/·roles/·defaults.json)
 ├── taste.py            v2.4 취향 신호 로깅 + 프로파일 시드
 ├── taste_learn.py      v2.4 신호 정제 → 갱신 제안
 ├── cliche_guard.py     v2.5 뻔함 가드
@@ -103,7 +104,7 @@ nf/
 
 ## 플랫폼 주의 (Windows)
 
-주 개발 환경은 **Windows 10 + PowerShell 5.1**이다.
+주 개발 환경은 **Windows 11 + PowerShell 5.1**이다.
 
 - **stdout/stderr UTF-8 래핑**: `nf.py`가 시작 시 강제한다. 직접 `print` 대신 기존 출력 경로(`display.py`)를 쓴다.
 - **한글 argv 손실**: PowerShell/git-bash가 비ASCII argv를 손상시킨다. 한글 입력이 명령행 인자로 들어와야 하면 **파일 경유**(`--name-file` 패턴, `init` 참조)로 받는다. 새 명령에서 한글을 직접 argv로 받지 말 것.
